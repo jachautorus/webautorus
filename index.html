@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Autorus — Racing With Us</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#000;
+  --gray-950:#0a0a0a;
+  --gray-900:#111;
+  --gray-800:#1c1c1e;
+  --gray-200:#e5e5e7;
+  --gray-100:#f5f5f7;
+  --gray-50:#fafafa;
+  --white:#fff;
+  --red:#cc0000;
+  --red-light:#e62222;
+  --text-dark:#1d1d1f;
+  --text-muted:#6e6e73;
+  --text-muted2:#86868b;
+  --border-dark:rgba(0,0,0,0.08);
+  --border-light:rgba(255,255,255,0.1);
+  --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--text-dark);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+@keyframes fup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ━━━ NAV ━━━ */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;display:flex;align-items:center;padding:0 6%;transition:all .3s}
+nav.light{background:rgba(255,255,255,0.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border-dark)}
+nav.dark{background:rgba(0,0,0,0.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border-light)}
+.nav-i{max-width:1140px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;flex-direction:column;line-height:1;cursor:pointer}
+.logo .lm{font-size:1.05rem;font-weight:800;letter-spacing:2.5px}
+.logo .lm .a{color:var(--red)}
+.logo .ls{font-size:0.48rem;letter-spacing:3.5px;color:var(--text-muted);margin-top:2px}
+nav.dark .logo .ls{color:var(--text-muted2)}
+nav.dark .logo .lm .rest{color:var(--white)}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{font-size:0.75rem;font-weight:500;color:var(--text-muted);transition:color .2s;letter-spacing:.2px}
+nav.dark .nav-links a{color:var(--text-muted2)}
+.nav-links a:hover,.nav-links a.active{color:var(--text-dark)}
+nav.dark .nav-links a:hover,nav.dark .nav-links a.active{color:var(--white)}
+.nav-btn{font-size:0.75rem;font-weight:600;background:var(--red);color:var(--white);padding:8px 20px;border-radius:980px;transition:background .2s}
+.nav-btn:hover{background:var(--red-light)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.ham span{display:block;width:22px;height:1.5px;background:var(--text-dark);border-radius:2px;transition:all .3s}
+nav.dark .ham span{background:var(--white)}
+.mob{display:none;position:fixed;top:52px;inset:0;z-index:299;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;background:var(--white)}
+.mob.open{display:flex}
+.mob a{font-size:1.5rem;font-weight:600;color:var(--text-muted);letter-spacing:.5px;transition:color .2s}
+.mob a:hover{color:var(--text-dark)}
+
+/* ━━━ PAGE SYSTEM ━━━ */
+.page{display:none}
+.page.active{display:block}
+
+/* ━━━ HERO ━━━ */
+.hero{min-height:100svh;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 6% 5rem;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(204,0,0,0.12) 0%,transparent 65%);animation:gp 6s ease-in-out infinite;pointer-events:none}
+@keyframes gp{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(204,0,0,0.1);border:1px solid rgba(204,0,0,0.25);color:rgba(255,100,100,0.9);padding:6px 18px;border-radius:980px;font-size:0.7rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2rem;opacity:0;animation:fup .8s .1s forwards;position:relative;z-index:1}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+.hero h1{font-size:clamp(3.5rem,9vw,8rem);font-weight:700;letter-spacing:-0.04em;line-height:1;color:var(--white);margin-bottom:1.5rem;opacity:0;animation:fup .9s .3s forwards;position:relative;z-index:1}
+.hero h1 .r{color:var(--red)}
+.hero h1 .gray{color:#555}
+.hero-sub{font-size:clamp(.95rem,1.8vw,1.2rem);color:#86868b;margin-bottom:3rem;line-height:1.7;max-width:520px;opacity:0;animation:fup .9s .5s forwards;position:relative;z-index:1}
+.hero-sub strong{color:#aeaeb2;font-weight:500}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fup .9s .7s forwards;position:relative;z-index:1}
+.btn-primary{background:var(--white);color:var(--black);padding:14px 30px;border-radius:980px;font-size:.88rem;font-weight:600;transition:all .2s;letter-spacing:.2px}
+.btn-primary:hover{background:var(--gray-100);transform:scale(1.02)}
+.btn-ghost{color:#86868b;font-size:.88rem;font-weight:500;padding:14px 0;display:inline-flex;align-items:center;gap:5px;transition:color .2s}
+.btn-ghost:hover{color:var(--white)}
+.hero-bottom{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(204,0,0,0.5),transparent)}
+.hero-scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.3;z-index:1}
+.hero-scroll-hint p{font-size:.58rem;letter-spacing:3px;color:#86868b;text-transform:uppercase}
+.scroll-line{width:1px;height:32px;background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent);animation:sl 1.8s ease-in-out infinite}
+@keyframes sl{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+/* ━━━ STATS ━━━ */
+.stats-section{background:var(--gray-50);border-top:1px solid var(--border-dark);border-bottom:1px solid var(--border-dark)}
+.stats-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:3rem 6%}
+.stat{text-align:center;padding:0 1.5rem;border-right:1px solid var(--border-dark)}
+.stat:last-child{border-right:none}
+.stat-n{font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;letter-spacing:-0.04em;color:var(--text-dark);line-height:1}
+.stat-n .suf{color:var(--red)}
+.stat-l{font-size:.75rem;color:var(--text-muted);margin-top:.5rem;letter-spacing:.2px}
+
+/* ━━━ SECTION BASE ━━━ */
+.sec{padding:7rem 6%;max-width:1140px;margin:0 auto}
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:2.5px;color:var(--red);text-transform:uppercase;margin-bottom:.8rem}
+.s-title{font-size:clamp(2rem,5vw,3.8rem);font-weight:700;letter-spacing:-0.035em;line-height:1.06;margin-bottom:1rem;color:var(--text-dark)}
+.s-sub{font-size:clamp(.9rem,1.4vw,1.05rem);color:var(--text-muted);max-width:500px;line-height:1.7}
+.divider{border:none;border-top:1px solid var(--border-dark)}
+
+/* ━━━ BRAND STRIP ━━━ */
+.brand-strip-wrap{background:var(--black);padding:5rem 0;overflow:hidden}
+.brand-strip-head{text-align:center;padding:0 6%;margin-bottom:3.5rem}
+.brand-strip-head .eyebrow{color:rgba(204,0,0,.8)}
+.brand-strip-head h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;letter-spacing:-.03em;color:var(--white);margin-bottom:.5rem}
+.brand-strip-head p{font-size:.88rem;color:#6e6e73;max-width:420px;margin:0 auto}
+.brand-scroll{display:flex;gap:10px;overflow-x:auto;padding:0 6%;-ms-overflow-style:none;scrollbar-width:none}
+.brand-scroll::-webkit-scrollbar{display:none}
+.brand-tile{flex:0 0 180px;height:96px;background:#111;border:1px solid rgba(255,255,255,.07);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:all .3s;cursor:default}
+.brand-tile:hover{border-color:rgba(204,0,0,.4);background:#1a1a1a;transform:translateY(-3px)}
+.b-dot{width:4px;height:4px;border-radius:50%;background:var(--red)}
+.b-name{font-size:.88rem;font-weight:800;letter-spacing:1.5px;color:var(--white)}
+.b-cat{font-size:.6rem;color:#6e6e73;letter-spacing:1px;text-transform:uppercase}
+
+/* ━━━ BRAND CARDS ━━━ */
+.brand-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gray-200);border-radius:24px;overflow:hidden;margin-top:4rem}
+.bc{background:var(--white);padding:2.8rem 2.2rem;transition:background .2s;position:relative}
+.bc:hover{background:var(--gray-50)}
+.bc-flag{font-size:1.2rem;margin-bottom:.8rem}
+.bc-name{font-size:1.3rem;font-weight:800;letter-spacing:1.5px;margin-bottom:.2rem;color:var(--text-dark)}
+.bc-origin{font-size:.62rem;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem;font-weight:600}
+.bc-desc{font-size:.82rem;color:var(--text-muted);line-height:1.7}
+.bc-tags{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:5px}
+.bc-tag{background:var(--gray-100);border:1px solid var(--gray-200);border-radius:980px;padding:3px 12px;font-size:.68rem;color:var(--text-muted);font-weight:500}
+
+/* ━━━ SOLUCIONES ━━━ */
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gray-200);border-radius:24px;overflow:hidden;margin-top:3.5rem}
+.sol{background:var(--white);padding:3rem 2.5rem;transition:background .2s;position:relative;overflow:hidden}
+.sol::after{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--red);transition:height .4s ease}
+.sol:hover::after{height:100%}
+.sol:hover{background:var(--gray-50)}
+.sol:nth-child(1){border-radius:24px 0 0 0}
+.sol:nth-child(2){border-radius:0 24px 0 0}
+.sol:nth-child(3){border-radius:0 0 0 24px}
+.sol:nth-child(4){border-radius:0 0 24px 0}
+.sol-num{font-size:.68rem;font-weight:700;color:var(--red);letter-spacing:2px;margin-bottom:1.2rem}
+.sol-icon{font-size:1.8rem;margin-bottom:1rem}
+.sol-name{font-size:1.15rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.01em}
+.sol-desc{font-size:.82rem;color:var(--text-muted);line-height:1.7}
+.sol-tags{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:5px}
+.sol-tag{background:var(--gray-100);border:1px solid var(--gray-200);border-radius:980px;padding:3px 12px;font-size:.68rem;color:var(--text-muted)}
+
+/* ━━━ WHY — dark strip ━━━ */
+.why-wrap{background:var(--gray-950);border-top:1px solid rgba(255,255,255,.05)}
+.why-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.04)}
+.why-item{background:var(--gray-950);padding:3rem 2rem;transition:background .2s}
+.why-item:hover{background:var(--gray-900)}
+.why-icon{width:40px;height:40px;border-radius:10px;background:rgba(204,0,0,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:1rem}
+.why-name{font-size:.88rem;font-weight:600;color:var(--white);margin-bottom:.4rem}
+.why-desc{font-size:.76rem;color:#6e6e73;line-height:1.6}
+
+/* ━━━ FAQs ━━━ */
+.faq-list{margin-top:3.5rem;display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--border-dark)}
+.faq-item:first-child{border-top:1px solid var(--border-dark)}
+.faq-q{width:100%;background:none;border:none;color:var(--text-dark);font-family:inherit;font-size:.95rem;font-weight:600;padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;gap:2rem;transition:color .2s;letter-spacing:-.01em}
+.faq-q:hover{color:var(--red)}
+.faq-ico{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gray-200);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;font-size:.9rem;color:var(--text-muted)}
+.faq-item.open .faq-ico{background:var(--red);border-color:var(--red);color:var(--white);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.5rem}
+.faq-a p{font-size:.88rem;color:var(--text-muted);line-height:1.8;max-width:680px}
+.faq-footer{margin-top:3.5rem;background:var(--gray-50);border:1px solid var(--border-dark);border-radius:20px;padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.faq-footer-text h3{font-size:1rem;font-weight:600;margin-bottom:.3rem}
+.faq-footer-text p{font-size:.82rem;color:var(--text-muted)}
+
+/* ━━━ CONTACTO ━━━ */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;margin-top:4rem;align-items:start}
+.c-cards{display:flex;flex-direction:column;gap:1rem}
+.c-card{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;background:var(--gray-50);border:1px solid var(--border-dark);border-radius:14px;transition:border-color .2s}
+.c-card:hover{border-color:rgba(204,0,0,.3)}
+.c-icon{width:40px;height:40px;border-radius:10px;background:var(--white);border:1px solid var(--border-dark);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.c-label{font-size:.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;font-weight:600}
+.c-val{font-size:.88rem;font-weight:500;color:var(--text-dark)}
+.c-val a{color:var(--text-dark);transition:color .2s}
+.c-val a:hover{color:var(--red)}
+.b2b-card{background:var(--black);border-radius:14px;padding:1.8rem;margin-top:.5rem}
+.b2b-card .b2b-label{font-size:.62rem;font-weight:700;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem}
+.b2b-card p{font-size:.82rem;color:#86868b;line-height:1.7}
+.form-box{background:var(--white);border:1px solid var(--border-dark);border-radius:24px;padding:2.8rem;box-shadow:0 4px 40px rgba(0,0,0,.06)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:.65rem;font-weight:600;color:var(--text-muted);letter-spacing:.8px;text-transform:uppercase}
+.fg input,.fg textarea,.fg select{background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:10px;color:var(--text-dark);font-family:inherit;font-size:.88rem;padding:12px 15px;outline:none;transition:border-color .2s;resize:none}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--red);background:var(--white)}
+.fg textarea{height:110px}
+.fg select option{background:var(--white)}
+.form-submit{background:var(--red);color:var(--white);border:none;border-radius:980px;padding:14px;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .2s;letter-spacing:.2px}
+.form-submit:hover{background:var(--red-light)}
+
+/* ━━━ CTA FULL ━━━ */
+.cta-full{background:var(--black);padding:8rem 6%;text-align:center;position:relative;overflow:hidden}
+.cta-full::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(204,0,0,0.1) 0%,transparent 70%);pointer-events:none}
+.cta-full h2{font-size:clamp(2.5rem,6vw,5rem);font-weight:700;letter-spacing:-.04em;color:var(--white);margin-bottom:.8rem;position:relative}
+.cta-full h2 .r{color:var(--red)}
+.cta-full p{color:#6e6e73;font-size:1rem;margin-bottom:2.5rem;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.7}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ━━━ FOOTER ━━━ */
+footer{background:var(--gray-50);border-top:1px solid var(--border-dark);padding:4rem 6% 2.5rem}
+.foot-inner{max-width:1140px;margin:0 auto}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid var(--border-dark)}
+.f-brand .fl{font-size:1rem;font-weight:800;letter-spacing:2.5px;color:var(--text-dark)}
+.f-brand .fl .a{color:var(--red)}
+.f-brand .fs{font-size:.48rem;letter-spacing:3.5px;color:var(--text-muted);display:block;margin-top:2px}
+.f-brand .fd{font-size:.78rem;color:var(--text-muted);margin-top:1rem;line-height:1.7;max-width:200px}
+.f-col h4{font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem}
+.f-col ul{list-style:none}
+.f-col li{margin-bottom:.5rem}
+.f-col a{font-size:.8rem;color:var(--text-muted);transition:color .2s}
+.f-col a:hover{color:var(--red)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:gap}
+.fc{font-size:.72rem;color:var(--text-muted)}
+
+@media(max-width:900px){
+  .nav-links,.nav-btn{display:none}
+  .ham{display:flex}
+  .brand-cards,.sol-grid{grid-template-columns:1fr}
+  .bc:nth-child(n){border-radius:0}
+  .bc:first-child{border-radius:24px 24px 0 0}
+  .bc:last-child{border-radius:0 0 24px 24px}
+  .sol:nth-child(n),.sol:nth-child(n){border-radius:0}
+  .sol:first-child{border-radius:24px 24px 0 0}
+  .sol:last-child{border-radius:0 0 24px 24px}
+  .why-inner{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat{border-right:none;padding:1.8rem;border-bottom:1px solid var(--border-dark)}
+  .stat:nth-child(odd){border-right:1px solid var(--border-dark)}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+  .contact-wrap{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ━━ NAV ━━ -->
+<nav class="dark" id="navbar">
+  <div class="nav-i">
+    <div class="logo" onclick="show('inicio')">
+      <div class="lm"><span class="a">A</span><span class="rest">UTORUS</span></div>
+      <span class="ls">RACING WITH US</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="show('inicio');return false" id="nl-inicio" class="active">Inicio</a></li>
+      <li><a href="#" onclick="show('marcas');return false" id="nl-marcas">Marcas</a></li>
+      <li><a href="#" onclick="show('soluciones');return false" id="nl-soluciones">Soluciones</a></li>
+      <li><a href="#" onclick="show('faqs');return false" id="nl-faqs">FAQs</a></li>
+      <li><a href="#" onclick="show('contacto');return false" id="nl-contacto">Contacto</a></li>
+    </ul>
+    <a href="https://api.whatsapp.com/send/?phone=51981063767" target="_blank" class="nav-btn">Cotizar</a>
+    <div class="ham" onclick="toggleMenu()" id="ham">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ━━ MOBILE MENU ━━ -->
+<div class="mob" id="mob">
+  <a href="#" onclick="show('inicio');toggleMenu();return false">Inicio</a>
+  <a href="#" onclick="show('marcas');toggleMenu();return false">Marcas</a>
+  <a href="#" onclick="show('soluciones');toggleMenu();return false">Soluciones</a>
+  <a href="#" onclick="show('faqs');toggleMenu();return false">FAQs</a>
+  <a href="#" onclick="show('contacto');toggleMenu();return false">Contacto</a>
+  <a href="https://api.whatsapp.com/send/?phone=51981063767" target="_blank" style="background:var(--red);color:#fff;padding:14px 32px;border-radius:980px;font-size:.95rem">Cotizar ahora</a>
+</div>
+
+<!-- ━━━━━━━━ INICIO ━━━━━━━━ -->
+<div class="page active" id="page-inicio">
+
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-badge">Distribuidor oficial · Perú</div>
+    <h1>El sonido<br/><span class="gray">que</span> <span class="r">define.</span></h1>
+    <p class="hero-sub"><strong>Hertz · Audison · Musway · IGLA · Standartplast</strong><br/>Productos 100% originales. Garantía de fábrica. Cobertura nacional.</p>
+    <div class="hero-btns">
+      <a href="https://api.whatsapp.com/send/?phone=51981063767" target="_blank" class="btn-primary">Solicitar cotización</a>
+      <a href="#" onclick="show('marcas');return false" class="btn-ghost">Explorar marcas →</a>
+    </div>
+    <div class="hero-bottom"></div>
+    <div class="hero-scroll-hint"><p>Scroll</p><div class="scroll-line"></div></div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-n" data-target="12">0<span class="suf">+</span></div><div class="stat-l">Años de experiencia</div></div>
+      <div class="stat"><div class="stat-n" data-target="500">0<span class="suf">+</span></div><div class="stat-l">Clientes potenciales</div></div>
+      <div class="stat"><div class="stat-n" data-target="100">0<span class="suf">%</span></div><div class="stat-l">Productos originales</div></div>
+      <div class="stat"><div class="stat-n" data-target="5">0<span class="suf"></span></div><div class="stat-l">Marcas premium</div></div>
+    </div>
+  </div>
+
+  <div class="brand-strip-wrap">
+    <div class="brand-strip-head">
+      <div class="eyebrow">Marcas representadas</div>
+      <h2>Lo mejor del mundo,<br/>en un solo lugar.</h2>
+      <p>Ingeniería italiana, alemana y europea al alcance de tu negocio.</p>
+    </div>
+    <div class="brand-scroll">
+      <div style="flex:0 0 6%"></div>
+      <div class="brand-tile"><div class="b-dot"></div><div class="b-name">HERTZ</div><div class="b-cat">Italia · Audio</div></div>
+      <div class="brand-tile"><div class="b-dot"></div><div class="b-name">AUDISON</div><div class="b-cat">Italia · Hi-Fi</div></div>
+      <div class="brand-tile"><div class="b-dot"></div><div class="b-name">MUSWAY</div><div class="b-cat">Alemania · DSP</div></div>
+      <div class="brand-tile"><div class="b-dot"></div><div class="b-name">IGLA</div><div class="b-cat">Europa · Seguridad</div></div>
+      <div class="brand-tile"><div class="b-dot"></div><div class="b-name">STANDARTPLAST</div><div class="b-cat">Europa · Acústica</div></div>
+      <div style="flex:0 0 6%"></div>
+    </div>
+  </div>
+
+  <div class="why-wrap">
+    <div class="why-inner">
+      <div class="why-item"><div class="why-icon">✦</div><div class="why-name">100% Originales</div><div class="why-desc">Certificados directamente por el fabricante</div></div>
+      <div class="why-item"><div class="why-icon">🏭</div><div class="why-name">Garantía de fábrica</div><div class="why-desc">Respaldo oficial en todos los productos</div></div>
+      <div class="why-item"><div class="why-icon">🚚</div><div class="why-name">Envío 24–48 h</div><div class="why-desc">Despacho rápido a todo el Perú</div></div>
+      <div class="why-item"><div class="why-icon">🛠️</div><div class="why-name">Soporte técnico</div><div class="why-desc">Equipo especializado disponible siempre</div></div>
+    </div>
+  </div>
+
+  <div class="cta-full">
+    <h2>Empieza<br/>hoy <span class="r">mismo.</span></h2>
+    <p>Habla con nuestro equipo y lleva tu autoboutique al siguiente nivel.</p>
+    <div class="cta-btns">
+      <a href="https://api.whatsapp.com/send/?phone=51981063767" target="_blank" class="btn-primary">💬 Escribir por WhatsApp</a>
+      <a href="#" onclick="show('contacto');return false" class="btn-ghost">Formulario de contacto →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ━━━━━━━━ MARCAS ━━━━━━━━ -->
+<div class="page" id="page-marcas">
+  <div class="sec">
+    <div class="eyebrow">Distribuidores autorizados</div>
+    <h1 class="s-title">Las marcas que<br/>definen el estándar.</h1>
+    <p class="s-sub">No vendemos cualquier cosa. Representamos marcas con décadas de ingeniería de referencia mundial.</p>
+    <div class="brand-cards">
+      <div class="bc"><div class="bc-flag">🇮🇹</div><div class="bc-name">HERTZ</div><div class="bc-origin">Italia · Audio Premium</div><p class="bc-desc">Líder mundial en altavoces y amplificadores de alto rendimiento. Desde parlantes coaxiales hasta sistemas de referencia para instalaciones profesionales.</p><div class="bc-tags"><span class="bc-tag">Parlantes</span><span class="bc-tag">Amplificadores</span><span class="bc-tag">Subwoofers</span><span class="bc-tag">Componentes</span></div></div>
+      <div class="bc"><div class="bc-flag">🇮🇹</div><div class="bc-name">AUDISON</div><div class="bc-origin">Italia · Alta Fidelidad</div><p class="bc-desc">La marca de referencia para instalaciones de audio de alta fidelidad. Procesadores, amplificadores y sistemas completos para quienes no aceptan compromisos.</p><div class="bc-tags"><span class="bc-tag">Bit Ten</span><span class="bc-tag">Voce</span><span class="bc-tag">Prima</span><span class="bc-tag">Amplificadores</span></div></div>
+      <div class="bc"><div class="bc-flag">🇩🇪</div><div class="bc-name">MUSWAY</div><div class="bc-origin">Alemania · DSP</div><p class="bc-desc">Ingeniería alemana aplicada al procesamiento digital de señal. El DSP68 512k es el procesador favorito de instaladores profesionales en toda Latinoamérica.</p><div class="bc-tags"><span class="bc-tag">DSP68 512k</span><span class="bc-tag">M-Series</span><span class="bc-tag">Amp DSP</span></div></div>
+      <div class="bc"><div class="bc-flag">🇪🇺</div><div class="bc-name">IGLA</div><div class="bc-origin">Europa · Seguridad</div><p class="bc-desc">El inmovilizador antiasalto más avanzado. Ningún scanner OBD ni llave maestra puede desactivarlo. Protección vehicular de nivel superior.</p><div class="bc-tags"><span class="bc-tag">IGLA Pro</span><span class="bc-tag">IGLA 200</span><span class="bc-tag">IGLA 300</span></div></div>
+      <div class="bc"><div class="bc-flag">🇪🇺</div><div class="bc-name">STANDARTPLAST</div><div class="bc-origin">Europa · Insonorización</div><p class="bc-desc">Tratamiento acústico premium para eliminar vibraciones y ruido de carrocería. El paso previo a cualquier instalación de audio de alto nivel.</p><div class="bc-tags"><span class="bc-tag">STP Gold</span><span class="bc-tag">Aero</span><span class="bc-tag">Black Silver</span></div></div>
+      <div class="bc" style="display:flex;flex-direction:column;justify-content:center;gap:.5rem;background:var(--gray-50)">
+        <div style="font-size:.62rem;letter-spacing:2px;color:var(--red);text-transform:uppercase;font-weight:700">Próximamente</div>
+        <div style="font-size:1.1rem;font-weight:600;color:var(--text-muted)">Nuevas marcas</div>
+        <p style="font-size:.8rem;color:var(--text-muted);line-height:1.65">Seguimos ampliando nuestro portafolio con las marcas más exigentes del mundo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cta-full" style="padding:5rem 6%">
+    <h2 style="font-size:clamp(2rem,5vw,3.5rem)">¿Quieres distribuir<br/><span class="r">estas marcas?</span></h2>
+    <p>Únete a nuestra red de distribuidores autorizados.</p>
+    <a href="https://api.whatsapp.com/send/?phone=51981063767&text=Quiero%20ser%20distribuidor%20Autorus" target="_blank" class="btn-primary">Solicitar membresía</a>
+  </div>
+</div>
+
+<!-- ━━━━━━━━ SOLUCIONES ━━━━━━━━ -->
+<div class="page" id="page-soluciones">
+  <div class="sec">
+    <div class="eyebrow">Nuestras soluciones</div>
+    <h1 class="s-title">Todo lo que tu<br/>vehículo necesita.</h1>
+    <p class="s-sub">Cuatro categorías. Una sola fuente. Instalación profesional garantizada.</p>
+    <div class="sol-grid">
+      <div class="sol"><div class="sol-num">01</div><div class="sol-icon">🔊</div><div class="sol-name">Audio</div><p class="sol-desc">Desde parlantes de entrada hasta sistemas de referencia con procesador DSP. Para quienes exigen la mejor experiencia sonora dentro del vehículo.</p><div class="sol-tags"><span class="sol-tag">Parlantes coaxiales</span><span class="sol-tag">Componentes</span><span class="sol-tag">Amplificadores</span><span class="sol-tag">Subwoofers</span><span class="sol-tag">Procesadores DSP</span></div></div>
+      <div class="sol"><div class="sol-num">02</div><div class="sol-icon">🔒</div><div class="sol-name">Seguridad</div><p class="sol-desc">Inmovilizadores IGLA y sistemas antiasalto de última generación que ninguna herramienta conocida puede desactivar. Protección real para tu inversión.</p><div class="sol-tags"><span class="sol-tag">IGLA Pro</span><span class="sol-tag">Inmovilizadores</span><span class="sol-tag">Alarmas</span><span class="sol-tag">GPS</span></div></div>
+      <div class="sol"><div class="sol-num">03</div><div class="sol-icon">🛡️</div><div class="sol-name">Insonorización</div><p class="sol-desc">Tratamiento acústico Standartplast para eliminar vibraciones y ruido de carretera. El paso previo a cualquier instalación de audio premium.</p><div class="sol-tags"><span class="sol-tag">STP Gold</span><span class="sol-tag">Puertas</span><span class="sol-tag">Maletero</span><span class="sol-tag">Techo</span></div></div>
+      <div class="sol"><div class="sol-num">04</div><div class="sol-icon">💡</div><div class="sol-name">Iluminación</div><p class="sol-desc">LEDs de alto rendimiento, kits de faros y barras LED para instalaciones profesionales. Visibilidad y estética en un mismo producto.</p><div class="sol-tags"><span class="sol-tag">LED Interior</span><span class="sol-tag">Faros Force</span><span class="sol-tag">Barras LED</span><span class="sol-tag">Kit Xenón</span></div></div>
+    </div>
+  </div>
+  <div class="why-wrap">
+    <div class="why-inner">
+      <div class="why-item"><div class="why-icon">✦</div><div class="why-name">Sin imitaciones</div><div class="why-desc">Solo productos 100% certificados</div></div>
+      <div class="why-item"><div class="why-icon">🏭</div><div class="why-name">Garantía real</div><div class="why-desc">Respaldo directo del fabricante</div></div>
+      <div class="why-item"><div class="why-icon">🛠️</div><div class="why-name">Asesoría técnica</div><div class="why-desc">Te ayudamos a elegir lo correcto</div></div>
+      <div class="why-item"><div class="why-icon">🚚</div><div class="why-name">Envío nacional</div><div class="why-desc">A todo el Perú en 24–48 h</div></div>
+    </div>
+  </div>
+  <div class="cta-full" style="padding:5rem 6%">
+    <h2 style="font-size:clamp(2rem,5vw,3.5rem)">¿No sabes por<br/><span class="r">dónde empezar?</span></h2>
+    <p>Escríbenos y te asesoramos sin costo, sin compromiso.</p>
+    <a href="https://api.whatsapp.com/send/?phone=51981063767&text=Necesito%20asesor%C3%ADa%20sobre%20soluciones%20Autorus" target="_blank" class="btn-primary">💬 Hablar con un asesor</a>
+  </div>
+</div>
+
+<!-- ━━━━━━━━ FAQs ━━━━━━━━ -->
+<div class="page" id="page-faqs">
+  <div class="sec">
+    <div class="eyebrow">Preguntas frecuentes</div>
+    <h1 class="s-title">Todo lo que<br/>necesitas saber.</h1>
+    <p class="s-sub">Resolvemos las dudas más comunes de nuestros distribuidores y clientes finales.</p>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Los productos son 100% originales?<div class="faq-ico">+</div></button><div class="faq-a"><p>Sí. Somos distribuidores autorizados directos de todas las marcas que representamos. Todos los productos tienen garantía de fábrica oficial, número de serie verificable y certificación de autenticidad. No trabajamos con imitaciones ni productos paralelos.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cómo puedo convertirme en distribuidor autorizado?<div class="faq-ico">+</div></button><div class="faq-a"><p>Contáctanos por WhatsApp o formulario, cuéntanos sobre tu negocio (nombre, ubicación, tipo de autoboutique) y nuestro equipo evaluará tu perfil. Si cumples los requisitos, recibirás acceso al portal de distribuidores con precios mayoristas exclusivos.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Hacen envíos a provincias?<div class="faq-ico">+</div></button><div class="faq-a"><p>Sí, enviamos a todo el Perú. 24–48 h para Lima Metropolitana, y 2–5 días hábiles para provincias según destino y courier disponible. Los costos varían según peso y ubicación.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué garantía tienen los productos?<div class="faq-ico">+</div></button><div class="faq-a"><p>Hertz y Audison: 2 años. Musway: 2 años. IGLA: 1 año. Standartplast: garantía de por vida contra defectos de fabricación. En caso de falla, gestionamos el proceso directamente con el fabricante.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Ofrecen asesoría técnica?<div class="faq-ico">+</div></button><div class="faq-a"><p>Sí. Contamos con equipo técnico especializado que puede orientarte en selección de productos, compatibilidad con vehículos específicos y configuración de sistemas. Para distribuidores, también ofrecemos capacitación técnica certificada sin costo adicional.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cuáles son los medios de pago?<div class="faq-ico">+</div></button><div class="faq-a"><p>Transferencias bancarias (BCP, Interbank, BBVA, Scotiabank), Yape, Plin y pago contra entrega en Lima para pedidos seleccionados. Para distribuidores activos, manejamos condiciones de crédito personalizadas según volumen.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué diferencia a IGLA de otras alarmas?<div class="faq-ico">+</div></button><div class="faq-a"><p>IGLA es un inmovilizador de diálogo, no una alarma convencional. Opera a nivel del protocolo CAN-BUS del vehículo y no puede ser detectado ni anulado por scanners OBD ni llaves maestras. Es la solución antirrobo más efectiva disponible en el mercado actual.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Puedo ver los productos antes de comprar?<div class="faq-ico">+</div></button><div class="faq-a"><p>Sí. Puedes coordinar una visita a nuestras instalaciones en Lima para ver los productos en persona y escuchar demostraciones de audio. Escríbenos para agendar una cita.</p></div></div>
+    </div>
+    <div class="faq-footer">
+      <div class="faq-footer-text"><h3>¿No encontraste tu respuesta?</h3><p>Nuestro equipo responde en menos de 2 horas en horario de oficina.</p></div>
+      <a href="https://api.whatsapp.com/send/?phone=51981063767" target="_blank" style="background:var(--red);color:#fff;padding:13px 26px;border-radius:980px;font-size:.85rem;font-weight:600;white-space:nowrap">💬 Preguntar ahora</a>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━ CONTACTO ━━━━━━━━ -->
+<div class="page" id="page-contacto">
+  <div class="sec">
+    <div class="eyebrow">Contacto</div>
+    <h1 class="s-title">Hablemos.</h1>
+    <p class="s-sub">Ya seas distribuidor o cliente final, estamos listos. Respuesta garantizada en menos de 2 horas.</p>
+    <div class="contact-wrap">
+      <div>
+        <div class="c-cards">
+          <div class="c-card"><div class="c-icon">💬</div><div><div class="c-label">WhatsApp</div><div class="c-val"><a href="https://api.whatsapp.com/send/?phone=51981063767" target="_blank">+51 981 063 767</a></div></div></div>
+          <div class="c-card"><div class="c-icon">📧</div><div><div class="c-label">Email</div><div class="c-val"><a href="mailto:ventas@grupoautorus.com">ventas@grupoautorus.com</a></div></div></div>
+          <div class="c-card"><div class="c-icon">📍</div><div><div class="c-label">Ubicación</div><div class="c-val">Lima, Perú</div></div></div>
+          <div class="c-card"><div class="c-icon">🕐</div><div><div class="c-label">Horario</div><div class="c-val">Lun–Vie · 9:00 am – 6:00 pm</div></div></div>
+        </div>
+        <div class="b2b-card">
+          <div class="b2b-label">¿Eres distribuidor?</div>
+          <p>Menciona en tu mensaje que tienes una autoboutique y te conectamos directamente con nuestro equipo comercial B2B con acceso a precios mayoristas.</p>
+        </div>
+      </div>
+      <div class="form-box">
+        <div style="font-size:1rem;font-weight:700;margin-bottom:1.5rem;letter-spacing:-.01em">Envíanos un mensaje</div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="form-row">
+            <div class="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre completo"/></div>
+            <div class="fg"><label>Empresa</label><input type="text" placeholder="Autoboutique o empresa"/></div>
+          </div>
+          <div class="fg"><label>Teléfono</label><input type="tel" placeholder="+51 999 999 999"/></div>
+          <div class="fg"><label>Tipo de consulta</label>
+            <select><option value="">Selecciona una opción</option><option>Quiero ser distribuidor</option><option>Cotización de productos</option><option>Soporte técnico</option><option>Información general</option></select>
+          </div>
+          <div class="fg"><label>Mensaje</label><textarea placeholder="Cuéntanos en qué podemos ayudarte..."></textarea></div>
+          <button class="form-submit" onclick="submitForm()">Enviar mensaje →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━ FOOTER ━━ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="f-brand">
+        <div class="fl"><span class="a">A</span>UTORUS</div>
+        <span class="fs">RACING WITH US</span>
+        <p class="fd">Distribuidores autorizados de las marcas más exigentes del mundo. Lima, Perú.</p>
+      </div>
+      <div class="f-col"><h4>Marcas</h4><ul>
+        <li><a href="#" onclick="show('marcas');return false">Hertz</a></li>
+        <li><a href="#" onclick="show('marcas');return false">Audison</a></li>
+        <li><a href="#" onclick="show('marcas');return false">Musway</a></li>
+        <li><a href="#" onclick="show('marcas');return false">IGLA</a></li>
+        <li><a href="#" onclick="show('marcas');return false">Standartplast</a></li>
+      </ul></div>
+      <div class="f-col"><h4>Empresa</h4><ul>
+        <li><a href="#" onclick="show('soluciones');return false">Soluciones</a></li>
+        <li><a href="#" onclick="show('faqs');return false">FAQs</a></li>
+        <li><a href="#" onclick="show('contacto');return false">Contacto</a></li>
+      </ul></div>
+      <div class="f-col"><h4>Contacto</h4><ul>
+        <li><a href="https://api.whatsapp.com/send/?phone=51981063767" target="_blank">+51 981 063 767</a></li>
+        <li><a href="mailto:ventas@grupoautorus.com">ventas@grupoautorus.com</a></li>
+        <li><a href="#">Lima, Perú 🇵🇪</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="fc">© 2026 Grupo Autorus. Todos los derechos reservados.</span>
+      <span class="fc">Lima, Perú 🇵🇪</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ━━ NAV THEME por página ━━
+const darkPages = ['inicio'];
+function updateNav(page){
+  const nav = document.getElementById('navbar');
+  nav.className = darkPages.includes(page) ? 'dark' : 'light';
+}
+
+// ━━ NAVEGACIÓN ━━
+function show(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const l = document.getElementById('nl-'+page);
+  if(l) l.classList.add('active');
+  updateNav(page);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='inicio') setTimeout(animateStats, 300);
+}
+
+// ━━ HAMBURGER ━━
+function toggleMenu(){
+  document.getElementById('mob').classList.toggle('open');
+}
+
+// ━━ FAQs ━━
+function toggleFaq(btn){
+  const item = btn.parentElement;
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open) item.classList.add('open');
+}
+
+// ━━ STATS COUNTER ━━
+function easeOutExpo(t){return t===1?1:1-Math.pow(2,-10*t)}
+function animateCount(el,target,dur=1800){
+  const suf = el.querySelector('.suf');
+  const sufHTML = suf ? suf.outerHTML : '';
+  let start=null;
+  (function step(ts){
+    if(!start) start=ts;
+    const p=Math.min((ts-start)/dur,1);
+    el.innerHTML=Math.round(easeOutExpo(p)*target)+sufHTML;
+    if(p<1) requestAnimationFrame(step);
+  })(performance.now());
+}
+function animateStats(){
+  document.querySelectorAll('.stat-n').forEach((el,i)=>{
+    const t=parseInt(el.dataset.target);
+    setTimeout(()=>animateCount(el,t),i*150);
+  });
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting&&!e.target._done){
+      e.target._done=true;animateStats();
+    }
+  });
+},{threshold:.4});
+const sw=document.querySelector('.stats-section');
+if(sw) obs.observe(sw);
+
+// ━━ FORM ━━
+function submitForm(){
+  const btn=document.querySelector('.form-submit');
+  btn.textContent='✓ Mensaje enviado';
+  btn.style.background='#1a7a1a';
+  setTimeout(()=>{btn.textContent='Enviar mensaje →';btn.style.background='';},3000);
+}
+</script>
+</body>
+</html>
